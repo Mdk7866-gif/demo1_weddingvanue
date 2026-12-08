@@ -10,7 +10,7 @@ Address, tariffs, reviews, and social links are demo placeholders. Do not treat 
 ## Current state
 
 - Next.js 16.5.1, React 19.3.1, Tailwind 4.3.3, TypeScript, App Router, `src/`. `/` redirects to `/gallery`.
-- Nav is only Gallery, Facilities, Pricing, About. No WhatsApp, phone, or hamburger in the navbar. Call and WhatsApp stay as the floating buttons. Footer still has the phone, map, and placeholder social links.
+- Nav is only Gallery, Facilities, Pricing, and About. On mobile those links sit behind a hamburger labeled **Menu**, which switches to **Close** while open. Desktop shows the links directly. No WhatsApp or phone in the navbar. Call and WhatsApp stay as the floating buttons. Footer still has the phone, map, and placeholder social links.
 - One venue only: Chandni Lawn. Old multi-space routes were removed.
 - Gallery filters: Exterior, Interior, Functions, Dining, Stay. 44 photographs plus a founder portrait on About, all WebP in `public/images/venue/`. Sources stay in gitignored `work/image-sources/`.
 - WebP quality 58. Simpler frames are about 75–82% smaller than the source. Busy lawn and function frames are about 67–74% smaller; pushing those to 75% softened detail, so quality was kept.
