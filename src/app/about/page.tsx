@@ -20,8 +20,8 @@ export default function AboutPage() {
           <MediaImage
             src="/images/venue/founder.webp"
             alt="Harishankar Shekhawat on the veranda at Chandni Lawn"
-            width={1000}
-            height={1250}
+            width={829}
+            height={1036}
             priority
           />
           <figcaption className="px-4 py-3 text-sm text-[#6d6458]">

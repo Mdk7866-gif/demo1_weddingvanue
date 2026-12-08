@@ -29,8 +29,8 @@ export default function FacilitiesPage() {
         lede="Families remember parking, washrooms, and whether the generator can run the air-conditioning. These are the facilities of Chandni Lawn — one venue, not a list of halls."
       />
       <div className="mx-auto grid max-w-6xl gap-4 px-4 sm:px-6 lg:grid-cols-2">
-        <MediaImage src="/images/venue/parking.webp" alt="Shaded parking court at Chandni Lawn" width={1400} height={933} className="rounded-[1.5rem]" />
-        <MediaImage src="/images/venue/walkway.webp" alt="Covered walkway from parking to the lawn" width={1400} height={933} className="rounded-[1.5rem]" />
+        <MediaImage src="/images/venue/parking.webp" alt="Shaded parking court at Chandni Lawn" width={1036} height={690} className="rounded-[1.5rem]" />
+        <MediaImage src="/images/venue/walkway.webp" alt="Covered walkway from parking to the lawn" width={1131} height={754} className="rounded-[1.5rem]" />
       </div>
       <ol className="mx-auto mt-8 grid max-w-6xl gap-3 px-4 sm:px-6">
         {facilities.map(([title, text], index) => (

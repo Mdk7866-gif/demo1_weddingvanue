@@ -11,8 +11,55 @@ export type GalleryImage = {
 const landscape = { width: 1400, height: 933 };
 const wide = { width: 1600, height: 1000 };
 const portrait = { width: 1000, height: 1250 };
+const actualDimensions: Record<string, { width: number; height: number }> = {
+  "/images/venue/arches.webp": { width: 1088, height: 725 },
+  "/images/venue/balcony.webp": { width: 1091, height: 727 },
+  "/images/venue/baraat.webp": { width: 1022, height: 681 },
+  "/images/venue/breakfast.webp": { width: 1019, height: 679 },
+  "/images/venue/bridal-room.webp": { width: 1087, height: 724 },
+  "/images/venue/buffet.webp": { width: 1071, height: 714 },
+  "/images/venue/chai.webp": { width: 1081, height: 720 },
+  "/images/venue/chandelier.webp": { width: 1041, height: 694 },
+  "/images/venue/corridor.webp": { width: 1105, height: 736 },
+  "/images/venue/courtyard-stay.webp": { width: 1123, height: 748 },
+  "/images/venue/dessert.webp": { width: 1025, height: 683 },
+  "/images/venue/dhol.webp": { width: 1026, height: 684 },
+  "/images/venue/dinner-tables.webp": { width: 1049, height: 699 },
+  "/images/venue/driveway.webp": { width: 1039, height: 692 },
+  "/images/venue/entry.webp": { width: 1037, height: 691 },
+  "/images/venue/facade.webp": { width: 1041, height: 694 },
+  "/images/venue/family-seating.webp": { width: 1010, height: 673 },
+  "/images/venue/founder.webp": { width: 829, height: 1036 },
+  "/images/venue/foyer.webp": { width: 1081, height: 720 },
+  "/images/venue/garden.webp": { width: 1021, height: 680 },
+  "/images/venue/gate.webp": { width: 1039, height: 692 },
+  "/images/venue/green-room.webp": { width: 1067, height: 711 },
+  "/images/venue/guest-room.webp": { width: 1194, height: 796 },
+  "/images/venue/haldi.webp": { width: 738, height: 922 },
+  "/images/venue/hall-empty.webp": { width: 1104, height: 736 },
+  "/images/venue/haveli.webp": { width: 1120, height: 746 },
+  "/images/venue/lawn-dusk.webp": { width: 1179, height: 737 },
+  "/images/venue/lawn-empty.webp": { width: 1153, height: 768 },
+  "/images/venue/linen.webp": { width: 1169, height: 779 },
+  "/images/venue/live-counter.webp": { width: 1085, height: 723 },
+  "/images/venue/lounge.webp": { width: 1089, height: 726 },
+  "/images/venue/mandap.webp": { width: 1019, height: 679 },
+  "/images/venue/mehendi.webp": { width: 1009, height: 672 },
+  "/images/venue/night-lights.webp": { width: 1173, height: 782 },
+  "/images/venue/parking.webp": { width: 1036, height: 690 },
+  "/images/venue/pheras.webp": { width: 758, height: 948 },
+  "/images/venue/reception.webp": { width: 1138, height: 758 },
+  "/images/venue/sangeet.webp": { width: 1158, height: 772 },
+  "/images/venue/sitting-room.webp": { width: 1170, height: 780 },
+  "/images/venue/stage.webp": { width: 1090, height: 726 },
+  "/images/venue/suite.webp": { width: 1120, height: 746 },
+  "/images/venue/thali.webp": { width: 1057, height: 704 },
+  "/images/venue/trees.webp": { width: 1033, height: 688 },
+  "/images/venue/varmala.webp": { width: 984, height: 656 },
+  "/images/venue/walkway.webp": { width: 1131, height: 754 },
+};
 
-export const gallery: GalleryImage[] = [
+export const gallery: GalleryImage[] = ([
   { src: "/images/venue/lawn-dusk.webp", alt: "Chandni Lawn at dusk with a low mandap and brass lanterns", tag: "Exterior", ...wide },
   { src: "/images/venue/lawn-empty.webp", alt: "Chandni Lawn in the afternoon with no décor", tag: "Exterior", ...landscape },
   { src: "/images/venue/facade.webp", alt: "Sandstone building beside the lawn", tag: "Exterior", ...landscape },
@@ -57,6 +104,6 @@ export const gallery: GalleryImage[] = [
   { src: "/images/venue/courtyard-stay.webp", alt: "Courtyard rooms for staying family", tag: "Stay", ...landscape },
   { src: "/images/venue/sitting-room.webp", alt: "Sitting room in the haveli", tag: "Stay", ...landscape },
   { src: "/images/venue/linen.webp", alt: "Ivory linen and a marigold garland", tag: "Stay", ...landscape },
-];
+] satisfies GalleryImage[]).map((image) => ({ ...image, ...actualDimensions[image.src] }));
 
 export const filters = ["All", "Exterior", "Interior", "Functions", "Dining", "Stay"] as const;
