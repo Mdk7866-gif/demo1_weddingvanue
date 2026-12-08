@@ -2,7 +2,7 @@ import Link from "next/link";
 import { FacebookIcon } from "@/components/social_media_icon/FacebookIcon";
 import { InstagramIcon } from "@/components/social_media_icon/InstagramIcon";
 import { LinkedInIcon } from "@/components/social_media_icon/LinkedInIcon";
-import { footerNav, site } from "@/lib/site";
+import { nav, site } from "@/lib/site";
 
 const socials = [
   { href: site.social.instagram, label: "Instagram (demo placeholder)", Icon: InstagramIcon },
@@ -15,8 +15,8 @@ export function Footer() {
     <footer className="mt-20 border-t border-[#e4d9c8] bg-[#1c1915] text-[#f6f1e8]">
       <div className="mx-auto grid max-w-6xl gap-10 px-4 py-14 sm:px-6 md:grid-cols-2 lg:grid-cols-4">
         <div>
-          <p className="font-display text-3xl">Aamari Kothi</p>
-          <p className="mt-2 text-sm text-[#d9cbb8]">Wedding estate · Chandwaji, Jaipur</p>
+          <p className="font-display text-3xl">Chandni Lawn</p>
+          <p className="mt-2 text-sm text-[#d9cbb8]">One wedding lawn · Chandwaji, Jaipur</p>
           <address className="mt-4 space-y-1 text-sm not-italic text-[#efe6d8]">
             {site.addressLines.map((line) => (
               <span key={line} className="block">
@@ -47,9 +47,9 @@ export function Footer() {
           </ul>
         </div>
         <div>
-          <p className="text-xs uppercase tracking-[0.18em] text-[#c4a574]">Explore</p>
-          <ul className="mt-4 grid grid-cols-2 gap-2 text-sm">
-            {footerNav.map((item) => (
+          <p className="text-xs uppercase tracking-[0.18em] text-[#c4a574]">Pages</p>
+          <ul className="mt-4 space-y-2 text-sm">
+            {nav.map((item) => (
               <li key={item.href}>
                 <Link href={item.href} className="hover:text-[#c4a574]">
                   {item.label}
@@ -68,16 +68,14 @@ export function Footer() {
                   aria-label={label}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="grid h-11 w-11 place-items-center rounded-full border border-[#3f3830] text-[#f6f1e8] hover:border-[#c4a574] hover:text-[#c4a574]"
+                  className="grid h-11 w-11 place-items-center rounded-full border border-[#3f3830] hover:border-[#c4a574] hover:text-[#c4a574]"
                 >
                   <Icon />
                 </a>
               </li>
             ))}
           </ul>
-          <p className="mt-4 text-xs leading-5 text-[#b7aa98]">
-            Social icons link to platform homepages until real profiles are added.
-          </p>
+          <p className="mt-4 text-xs leading-5 text-[#b7aa98]">Social links are platform homepages until real profiles are added.</p>
         </div>
       </div>
       <div className="border-t border-[#3f3830] px-4 py-5 text-center text-xs leading-5 text-[#b7aa98] sm:px-6">

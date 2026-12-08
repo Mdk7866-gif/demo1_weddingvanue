@@ -4,7 +4,7 @@ import { PageIntro } from "@/components/PageIntro";
 
 export const metadata: Metadata = {
   title: "About",
-  description: "About the fictional Aamari Kothi wedding estate demo.",
+  description: "The history of Chandni Lawn and its founder, Harishankar Shekhawat.",
 };
 
 export default function AboutPage() {
@@ -12,25 +12,35 @@ export default function AboutPage() {
     <>
       <PageIntro
         kicker="About"
-        title="A demo estate, written like a real one."
-        lede="Aamari Kothi is not a working venue. The story below is sample copy so the website can show how a Jaipur estate should introduce itself: years, rooms, and who is on site — without invented awards."
+        title="A farmland lawn, kept as one place."
+        lede="Chandni Lawn is a fictional demo. The history below is written so the page has a founder, a year, and a reason the family never split the ground into several venues."
       />
-      <div className="mx-auto grid max-w-6xl gap-6 px-4 sm:px-6 lg:grid-cols-[1.1fr_0.9fr]">
-        <MediaImage
-          src="/images/venue/estate-day.webp"
-          alt="Daytime approach to the estate through neem trees"
-          width={1600}
-          height={1000}
-          className="rounded-[1.6rem]"
-        />
-        <div className="space-y-4 text-sm leading-7 text-[#3f3830]">
+      <div className="mx-auto grid max-w-6xl items-start gap-8 px-4 sm:px-6 lg:grid-cols-[0.8fr_1.2fr]">
+        <figure className="overflow-hidden rounded-[1.6rem] border border-[#e4d9c8] bg-white">
+          <MediaImage
+            src="/images/venue/founder.webp"
+            alt="Harishankar Shekhawat on the veranda at Chandni Lawn"
+            width={1000}
+            height={1250}
+            priority
+          />
+          <figcaption className="px-4 py-3 text-sm text-[#6d6458]">
+            Harishankar Shekhawat, founder. Demo portrait.
+          </figcaption>
+        </figure>
+        <div className="space-y-4 text-sm leading-7 text-[#3f3830] sm:text-base">
           <p>
-            In this demo, the estate opened for weddings in 2014 on family land at Chandwaji. The banquet manager stays through the reception. There is no “best venue in Jaipur” claim, because that is not how families choose.
+            In this story, Harishankar Shekhawat farmed the Chandwaji plot until 1998. Weddings in the family had been happening on the same grass for years, with cars in the mustard field and dinner under a shamiana that leaked. He stopped leasing the field for a season and kept it as a lawn.
           </p>
           <p>
-            What the site is for: a 10-second filter on a phone, then a WhatsApp thread, then a visit. Online checkout would be the wrong ending.
+            He refused a second banquet brand on the same land. One driveway, one parking court, one kitchen. The indoor hall came in 2009 only as rain cover, not as another venue to sell on the same Saturday.
           </p>
-          <p>Parking for 220 cars is in-house. Jaipur airport is about 18 km. Amer is the other direction, about 25 minutes in wedding traffic.</p>
+          <p>
+            He still walks the lawn before a pheras, mostly to check the sand pit and whether the generator was tested that afternoon. His son runs the kitchen. The office number on this demo is a placeholder.
+          </p>
+          <p>
+            Jaipur airport is about 18 km. The lawn seats 450 with a mandap and a buffet, or floats 900 if dinner is not fully seated. Those are the only numbers the family publishes, because there is only one lawn.
+          </p>
         </div>
       </div>
     </>

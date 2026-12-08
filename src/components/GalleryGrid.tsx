@@ -1,18 +1,19 @@
 "use client";
 
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { MediaImage } from "@/components/MediaImage";
-import { gallery } from "@/lib/content";
-
-const filters = ["All", "Empty space", "Functions", "Food", "Stay", "Estate"] as const;
+import { filters, gallery, type GalleryTag } from "@/lib/gallery";
 
 export function GalleryGrid() {
   const [filter, setFilter] = useState<(typeof filters)[number]>("All");
-  const items = gallery.filter((item) => filter === "All" || item.tag === filter);
+  const items = useMemo(
+    () => gallery.filter((item) => filter === "All" || item.tag === filter),
+    [filter],
+  );
 
   return (
-    <div className="mx-auto max-w-6xl px-4 pb-8 sm:px-6">
-      <div className="flex gap-2 overflow-x-auto pb-4" role="tablist" aria-label="Gallery filters">
+    <div>
+      <div className="flex gap-2 overflow-x-auto pb-5" role="tablist" aria-label="Filter photographs">
         {filters.map((item) => (
           <button
             key={item}
@@ -20,7 +21,7 @@ export function GalleryGrid() {
             role="tab"
             aria-selected={filter === item}
             onClick={() => setFilter(item)}
-            className={`h-10 shrink-0 rounded-full px-4 text-sm ${
+            className={`h-11 shrink-0 rounded-full px-4 text-sm ${
               filter === item ? "bg-[#1c1915] text-[#f6f1e8]" : "border border-[#e4d9c8] bg-white"
             }`}
           >
@@ -28,6 +29,7 @@ export function GalleryGrid() {
           </button>
         ))}
       </div>
+      <p className="pb-4 text-sm text-[#6d6458]">{items.length} photographs · {filter === "All" ? "the whole lawn" : filter.toLowerCase()}</p>
       <div className="grid gap-4 sm:grid-cols-2">
         {items.map((item) => (
           <figure key={item.src} className="overflow-hidden rounded-[1.4rem] border border-[#e4d9c8] bg-white">
@@ -42,3 +44,5 @@ export function GalleryGrid() {
     </div>
   );
 }
+
+export type { GalleryTag };

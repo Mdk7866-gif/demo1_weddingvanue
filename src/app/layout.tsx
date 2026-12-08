@@ -11,7 +11,7 @@ export const metadata: Metadata = {
     template: `%s · ${site.name}`,
   },
   description:
-    "Aamari Kothi is a fictional Jaipur wedding estate demo: lawns, a pillarless hall, stay, catering rules, and indicative tariffs.",
+    "Chandni Lawn is a fictional Jaipur wedding lawn: one venue, a filterable gallery, facilities, and indicative tariffs.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

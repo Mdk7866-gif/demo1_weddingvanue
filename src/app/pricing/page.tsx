@@ -1,30 +1,33 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { PageIntro } from "@/components/PageIntro";
-import { tariffs } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "Pricing",
-  description: "Indicative veg and non-veg plates, lawn rent, GST, and what is not included.",
+  description: "Indicative tariffs for Chandni Lawn, excluding GST.",
 };
 
-const included = ["Venue for the booked slot", "Basic house lighting", "Bridal room", "In-house parking for 220 cars", "Generator for 8 hours"];
-const excluded = ["Décor and floral mandap", "DJ, dhol band, artist", "Alcohol and permit fee", "Corkage", "Hours past cutoff", "Diesel after 8 generator hours", "GST"];
+const rows = [
+  ["Veg per plate", "₹1,450 – ₹2,200"],
+  ["Non-veg per plate", "₹1,750 – ₹2,650"],
+  ["Lawn rent", "₹2.4 lakh / slot"],
+  ["Minimum guests", "200"],
+  ["Date hold", "50% of lawn rent"],
+];
 
 export default function PricingPage() {
   return (
     <>
       <PageIntro
         kicker="Pricing"
-        title="Starting bands. GST extra. Visit locks the quote."
-        lede="These are fictional demo tariffs for Aamari Kothi, written the way an honest Jaipur estate should publish them. They are not a live quote, and they are not a city average."
+        title="One lawn. One tariff band."
+        lede="Indicative demo rates for Chandni Lawn, excluding GST. A muhurat weekend sits at the top of the band. A weekday in the off-season sits at the bottom. The visit locks the quote."
       />
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        <dl className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          {tariffs.map((row) => (
-            <div key={row.label} className="rounded-2xl border border-[#e4d9c8] bg-white p-5">
-              <dt className="text-sm text-[#8c6a3d]">{row.label}</dt>
-              <dd className="mt-2 font-display text-3xl">{row.value}</dd>
+        <dl className="grid gap-3 sm:grid-cols-2">
+          {rows.map(([label, value]) => (
+            <div key={label} className="rounded-2xl border border-[#e4d9c8] bg-white p-5">
+              <dt className="text-sm text-[#8c6a3d]">{label}</dt>
+              <dd className="mt-2 font-display text-4xl">{value}</dd>
             </div>
           ))}
         </dl>
@@ -32,26 +35,25 @@ export default function PricingPage() {
           <section className="rounded-[1.6rem] bg-white p-6">
             <h2 className="font-display text-3xl">Included</h2>
             <ul className="mt-4 space-y-2 text-sm leading-6">
-              {included.map((item) => (
-                <li key={item}>{item}</li>
-              ))}
+              <li>The lawn for one slot, exclusively</li>
+              <li>House lighting and 8 hours of generator</li>
+              <li>Bridal room, parking, and valet at peak hour</li>
+              <li>Indoor hall only if rain moves the function</li>
             </ul>
           </section>
           <section className="rounded-[1.6rem] bg-[#1c1915] p-6 text-[#f6f1e8]">
             <h2 className="font-display text-3xl">Not included</h2>
             <ul className="mt-4 space-y-2 text-sm leading-6 text-[#efe6d8]">
-              {excluded.map((item) => (
-                <li key={item}>{item}</li>
-              ))}
+              <li>Décor, mandap flowers, DJ</li>
+              <li>Alcohol, permit fee, corkage</li>
+              <li>Hours past 10:00 pm outdoors</li>
+              <li>GST, and diesel after 8 generator hours</li>
             </ul>
           </section>
         </div>
         <p className="mt-6 max-w-3xl text-sm leading-6 text-[#4d463d]">
-          Lawn rent is waived when the plate count crosses 350. October–March and muhurat weekends use the top of each band. A weekday in the off-season uses the bottom. Holding a date takes 50% of the lawn or hall rent. Plates are billed on the guarantee or the actual count, whichever is higher.
+          Lawn rent is waived above 350 plates. These figures are sample rates for the demo, not a live quote.
         </p>
-        <Link href="/visit" className="mt-6 inline-flex h-11 items-center rounded-full bg-[#1c1915] px-5 text-sm text-[#f6f1e8]">
-          Ask for your date’s band
-        </Link>
       </div>
     </>
   );

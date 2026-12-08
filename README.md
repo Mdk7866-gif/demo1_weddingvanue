@@ -1,6 +1,6 @@
 # demo1 — wedding venue demo
 
-Fictional Jaipur wedding-estate demo, Aamari Kothi in Chandwaji. Built for mobile-first browsing: spaces, functions, stay, catering rules, indicative tariffs, and a WhatsApp visit flow. Not a real venue.
+Fictional one-venue demo: **Chandni Lawn**, Chandwaji, Jaipur. The site opens on the gallery. Not a real venue.
 
 Local path: `~/projects/demo_websites/wedding_vanue/demo1`  
 GitHub: [Mdk7866-gif/demo1_weddingvanue](https://github.com/Mdk7866-gif/demo1_weddingvanue) (public)
@@ -9,12 +9,13 @@ Address, tariffs, reviews, and social links are demo placeholders. Do not treat 
 
 ## Current state
 
-- Next.js 16.5.1, React 19.3.1, Tailwind 4.3.3, TypeScript, ESLint, App Router, `src/`. Cache Components are on. No Vercel deploy.
-- Venue copy and config: `src/lib/site.ts`, `src/lib/content.ts`.
-- Pages: home, `/venues` and `/venues/[slug]`, `/weddings`, `/gallery`, `/stay`, `/catering`, `/pricing`, `/visit`, `/faqs`, `/policies`, `/about`, `/contact`.
-- Shared chrome: `Navbar` (Menu / Close), `Footer`, floating Call and WhatsApp buttons, SVG wordmark.
-- Photos are generated AI images in `public/images/venue/` as WebP. Originals stay in gitignored `work/image-sources/`. Busy frames (hero, baraat, estate approach, parking) landed around 63–72% smaller than the source at WebP quality 58; simpler frames reached about 75–79%. Pushing those busy frames to 75% softened them, so quality was kept.
-- Enquiry form opens WhatsApp. It does not book a date.
+- Next.js 16.5.1, React 19.3.1, Tailwind 4.3.3, TypeScript, App Router, `src/`. `/` redirects to `/gallery`.
+- Nav is only Gallery, Facilities, Pricing, About. No WhatsApp, phone, or hamburger in the navbar. Call and WhatsApp stay as the floating buttons. Footer still has the phone, map, and placeholder social links.
+- One venue only: Chandni Lawn. Old multi-space routes were removed.
+- Gallery filters: Exterior, Interior, Functions, Dining, Stay. 44 photographs plus a founder portrait on About, all WebP in `public/images/venue/`. Sources stay in gitignored `work/image-sources/`.
+- WebP quality 58. Simpler frames are about 75–82% smaller than the source. Busy lawn and function frames are about 67–74% smaller; pushing those to 75% softened detail, so quality was kept.
+- Facilities numbers follow common Indian venue checks: in-house parking with valet, generator sized for AC, washrooms, bridal room, rain walkway, stay rooms. Pricing is an indicative band for this one lawn, GST extra.
+- About is a fictional history of founder Harishankar Shekhawat. Marked as a demo.
 
 ## Setup
 
@@ -76,16 +77,16 @@ These apply when the venue site is built. Newest explicit instruction wins; upda
 ## Directory
 
 ```text
-src/app/                 routes
-src/components/          navbar, footer, media, visit form, logo
-src/components/social_media_icon/
-src/lib/site.ts          phone, WhatsApp message, placeholder links
-src/lib/content.ts       spaces, tariffs, gallery, FAQs
-public/images/venue/     optimized WebP photos
+src/app/gallery/          default gallery with filters
+src/app/facilities/       parking, power, washrooms, stay
+src/app/pricing/          one-lawn tariff band
+src/app/about/            founder and history
+src/lib/gallery.ts        photograph list
+public/images/venue/      45 WebP photographs
 ```
 
 ## Completed work
 
-- Initialized the Next.js app and pushed the public repo `demo1_weddingvanue`.
-- Built the Aamari Kothi demo from the India venue research: space cards, policy chips, indicative GST-extra tariffs, and sticky Call / WhatsApp.
-- Generated and placed the venue photographs, then verified `next build`.
+- Initialized the app and pushed `demo1_weddingvanue`.
+- Rebuilt the demo as a single venue, Chandni Lawn, with Gallery as the home page.
+- Removed navbar WhatsApp, phone, and the old menu. Generated 45 WebP photographs, including the founder portrait.
