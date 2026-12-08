@@ -31,3 +31,40 @@ select:focus-visible {
   outline: 2px solid #8c6a3d;
   outline-offset: 2px;
 }
+
+.media-shimmer {
+  background: linear-gradient(100deg, #e7dfd2 20%, #f6f1e8 40%, #e7dfd2 60%);
+  background-size: 200% 100%;
+  animation: media-shimmer 1.2s ease-in-out infinite;
+}
+
+.media-spinner {
+  width: 1.75rem;
+  height: 1.75rem;
+  border: 2px solid #d9cbb8;
+  border-top-color: #8c6a3d;
+  border-radius: 999px;
+  animation: media-spin 0.7s linear infinite;
+}
+
+@keyframes media-shimmer {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: -100% 0;
+  }
+}
+
+@keyframes media-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .media-shimmer,
+  .media-spinner {
+    animation: none;
+  }
+}

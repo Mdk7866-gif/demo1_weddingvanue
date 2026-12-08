@@ -14,6 +14,7 @@ Address, tariffs, reviews, and social links are demo placeholders. Do not treat 
 - One venue only: Chandni Lawn. Old multi-space routes were removed.
 - Gallery filters: Exterior, Interior, Functions, Dining, Stay. 44 photographs plus a founder portrait on About. Every photograph in `public/images/venue/` is WebP. SVG icons in `public/` stay SVG. Raw sources stay in gitignored `work/image-sources/`.
 - Those 45 WebP files were reduced by 60.0–60.4% from the previous committed versions (6,777,502 bytes to 2,702,070 bytes, about 60.1% overall). Aspect ratios are unchanged. Quality stayed at 40 or above.
+- Photo frames show a moving shimmer and spinner until the file is ready, including images that finished loading before the page attached its listener. That was hiding the first exterior photographs.
 - Facilities numbers follow common Indian venue checks: in-house parking with valet, generator sized for AC, washrooms, bridal room, rain walkway, stay rooms. Pricing is an indicative band for this one lawn, GST extra.
 - About is a fictional history of founder Harishankar Shekhawat. Marked as a demo.
 

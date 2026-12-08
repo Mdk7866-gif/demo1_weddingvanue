@@ -31,9 +31,15 @@ export function GalleryGrid() {
       </div>
       <p className="pb-4 text-sm text-[#6d6458]">{items.length} photographs · {filter === "All" ? "the whole lawn" : filter.toLowerCase()}</p>
       <div className="grid gap-4 sm:grid-cols-2">
-        {items.map((item) => (
+        {items.map((item, index) => (
           <figure key={item.src} className="overflow-hidden rounded-[1.4rem] border border-[#e4d9c8] bg-white">
-            <MediaImage src={item.src} alt={item.alt} width={item.width} height={item.height} />
+            <MediaImage
+              src={item.src}
+              alt={item.alt}
+              width={item.width}
+              height={item.height}
+              priority={index < 2}
+            />
             <figcaption className="px-4 py-3 text-sm text-[#4d463d]">
               <span className="text-[#8c6a3d]">{item.tag}. </span>
               {item.alt}
