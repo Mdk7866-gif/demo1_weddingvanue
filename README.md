@@ -1,18 +1,20 @@
 # demo1 — wedding venue demo
 
-Next.js scaffold for a wedding venue website. The site itself is not built yet; this repo is the initialized project plus standing build rules for later chats.
+Fictional Jaipur wedding-estate demo, Aamari Kothi in Chandwaji. Built for mobile-first browsing: spaces, functions, stay, catering rules, indicative tariffs, and a WhatsApp visit flow. Not a real venue.
 
 Local path: `~/projects/demo_websites/wedding_vanue/demo1`  
 GitHub: [Mdk7866-gif/demo1_weddingvanue](https://github.com/Mdk7866-gif/demo1_weddingvanue) (public)
 
-Business name, address, photos, and final copy are not provided yet. Do not invent a real address or social handles.
+Address, tariffs, reviews, and social links are demo placeholders. Do not treat them as a real booking office. Phone on the site is the project default, **8511274216**.
 
 ## Current state
 
-- Created with `create-next-app@16.5.1` (official CLI, December 2026 docs): TypeScript, Tailwind CSS, ESLint, App Router, `src/`, import alias `@/*`, npm.
-- React 19.3.1, Next.js 16.5.1, Tailwind 4.3.3. Cache Components and partial prefetching are on in `next.config.ts` (create-next-app defaults). React Compiler is off.
-- Routes live in `src/app/`. The home page is still the create-next-app starter. No navbar, footer, floating contact buttons, or venue pages yet.
-- No Vercel deploy. Do not deploy unless asked.
+- Next.js 16.5.1, React 19.3.1, Tailwind 4.3.3, TypeScript, ESLint, App Router, `src/`. Cache Components are on. No Vercel deploy.
+- Venue copy and config: `src/lib/site.ts`, `src/lib/content.ts`.
+- Pages: home, `/venues` and `/venues/[slug]`, `/weddings`, `/gallery`, `/stay`, `/catering`, `/pricing`, `/visit`, `/faqs`, `/policies`, `/about`, `/contact`.
+- Shared chrome: `Navbar` (Menu / Close), `Footer`, floating Call and WhatsApp buttons, SVG wordmark.
+- Photos are generated AI images in `public/images/venue/` as WebP. Originals stay in gitignored `work/image-sources/`. Busy frames (hero, baraat, estate approach, parking) landed around 63–72% smaller than the source at WebP quality 58; simpler frames reached about 75–79%. Pushing those busy frames to 75% softened them, so quality was kept.
+- Enquiry form opens WhatsApp. It does not book a date.
 
 ## Setup
 
@@ -74,14 +76,16 @@ These apply when the venue site is built. Newest explicit instruction wins; upda
 ## Directory
 
 ```text
-src/app/          routes (starter home page only)
-public/           static files (starter SVGs only)
-next.config.ts    cacheComponents, partialPrefetching, Tailwind Turbopack loader
-package.json      next 16.5.1, react 19.3.1, tailwindcss 4.3.3
+src/app/                 routes
+src/components/          navbar, footer, media, visit form, logo
+src/components/social_media_icon/
+src/lib/site.ts          phone, WhatsApp message, placeholder links
+src/lib/content.ts       spaces, tariffs, gallery, FAQs
+public/images/venue/     optimized WebP photos
 ```
 
 ## Completed work
 
-- Initialized the Next.js app in this folder.
-- Wrote this README as the handoff context.
-- Pushed the scaffold to the public repo `demo1_weddingvanue`.
+- Initialized the Next.js app and pushed the public repo `demo1_weddingvanue`.
+- Built the Aamari Kothi demo from the India venue research: space cards, policy chips, indicative GST-extra tariffs, and sticky Call / WhatsApp.
+- Generated and placed the venue photographs, then verified `next build`.
