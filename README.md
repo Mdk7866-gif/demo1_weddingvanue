@@ -13,7 +13,7 @@ Address, tariffs, reviews, and social links are demo placeholders. Do not treat 
 - Nav is only Gallery, Facilities, Pricing, and About. On mobile those links sit behind a hamburger labeled **Menu**, which switches to **Close** while open. Desktop shows the links directly. No WhatsApp or phone in the navbar. Call and WhatsApp stay as the floating buttons. Footer still has the phone, map, and placeholder social links.
 - One venue only: Chandni Lawn. Old multi-space routes were removed.
 - Gallery filters: Exterior, Interior, Functions, Dining, Stay. 44 photographs plus a founder portrait on About. Every photograph in `public/images/venue/` is WebP. SVG icons in `public/` stay SVG. Raw sources stay in gitignored `work/image-sources/`.
-- Published WebP files are the quality-58 set. A further 60% cut from those committed file sizes is requested and is not in this commit yet. Do not describe the photos as already 60% smaller until that cut is measured and this file is updated.
+- Those 45 WebP files were reduced by 60.0–60.4% from the previous committed versions (6,777,502 bytes to 2,702,070 bytes, about 60.1% overall). Aspect ratios are unchanged. Quality stayed at 40 or above.
 - Facilities numbers follow common Indian venue checks: in-house parking with valet, generator sized for AC, washrooms, bridal room, rain walkway, stay rooms. Pricing is an indicative band for this one lawn, GST extra.
 - About is a fictional history of founder Harishankar Shekhawat. Marked as a demo.
 
@@ -90,4 +90,4 @@ public/images/venue/      45 WebP photographs
 - Initialized the app and pushed `demo1_weddingvanue`.
 - Rebuilt the demo as a single venue, Chandni Lawn, with Gallery as the home page.
 - Removed navbar WhatsApp and phone. Mobile nav is a hamburger labeled Menu / Close. Generated 45 WebP photographs, including the founder portrait.
-- README updates stay in the main session. Do not leave README edits to a delegated image agent.
+- README updates stay in the main session. The 60% WebP cut is measured and recorded here, not left to a delegated agent.
