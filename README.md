@@ -16,7 +16,7 @@ Address, tariffs, reviews, and social links are demo placeholders. Do not treat 
 ## Current state
 
 - Next.js 16.5.1, React 19.3.1, Tailwind 4.3.3, TypeScript, App Router, `src/`. `/` redirects to `/gallery`.
-- Nav is only Gallery, Facilities, Pricing, and About. On mobile those links sit behind a hamburger labeled **Menu**, which switches to **Close** while open. Desktop shows the links directly. No WhatsApp or phone in the navbar. Call and WhatsApp stay as the floating buttons. Footer still has the phone, map, and placeholder social links.
+- Nav is only Gallery, Facilities, Pricing, and About. On mobile those links sit behind a hamburger labeled **Menu**, which switches to **Close** while open. Desktop shows the links directly. No WhatsApp or phone in the navbar. The fixed contact icons match the mehendi demo: [Interior Design magazine on Instagram](https://www.instagram.com/interiordesignmag) at bottom left, WhatsApp and Call at bottom right. Footer still has the phone, map, and placeholder social links.
 - One venue only: Chandni Lawn. Old multi-space routes were removed.
 - Gallery filters: Exterior, Interior, Functions, Dining, Stay. 44 photographs plus a founder portrait on About. Every photograph in `public/images/venue/` is WebP. SVG icons in `public/` stay SVG. Raw sources stay in gitignored `work/image-sources/`.
 - Those 45 WebP files were reduced by 60.0–60.4% from the previous committed versions (6,777,502 bytes to 2,702,070 bytes, about 60.1% overall). Aspect ratios are unchanged. Quality stayed at 40 or above.
@@ -63,7 +63,7 @@ These apply when the venue site is built. Newest explicit instruction wins; upda
 - Shared nav and footer: `src/components/Navbar.tsx` and `src/components/Footer.tsx`.
 - Mobile nav: accessible hamburger, keyboard support, visible **Menu** label that becomes **Close** while open.
 - Until a logo is supplied, use a simple provisional wordmark. Create a custom SVG logo in `src/components/` only when asked.
-- Every page gets a fixed WhatsApp button and a fixed call button, mounted from the shared layout. Default phone: **8511274216**, unless a project number is given. Call uses `tel:`. WhatsApp uses a chat URL with country code and a URL-encoded prefilled message. Keep number and message in one config source. Accessible labels, recognizable inline SVGs, safe `target`/`rel` on WhatsApp, and positions that respect safe areas and do not cover content.
+- Every page gets fixed Instagram, WhatsApp, and Call icons via `src/components/FloatingContact.tsx`, mounted from the shared layout. Default phone: **8511274216**, unless a project number is given. Call uses `tel:`. WhatsApp uses a chat URL with country code and a URL-encoded prefilled message. Keep number and message in one config source. Accessible labels, recognizable inline SVGs, safe `target`/`rel` on WhatsApp, and positions that respect safe areas and do not cover content.
 - Footer: business identity, navigation, LinkedIn, Facebook, Instagram, and a Google Maps link. Destinations live in the same config. Use real URLs only when provided; otherwise clearly marked placeholders. Do not invent handles or an address.
 - Platform icons: `src/components/social_media_icon/`, inline SVG, familiar marks and colors, accessible labels.
 
